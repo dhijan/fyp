@@ -1,0 +1,27 @@
+{% extends 'admin_panel/admin_base.html' %}
+
+{% block title %}Reports{% endblock %}
+{% block page_title %}Reports{% endblock %}
+
+{% block admin_content %}
+<div class="admin-card">
+    <div class="table-scroll">
+    <table class="table admin-table align-middle mb-0">
+        <thead><tr><th>Type</th><th>About</th><th>Reason</th><th>Reported by</th><th>Date</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+            {% for report in reports %}
+            <tr>
+                <td>{{ report.kind }}</td>
+                <td>{{ report.target }}</td>
+                <td>{{ report.reason }}</td>
+                <td>{{ report.reported_by }}</td>
+                <td>{{ report.date }}</td>
+                <td><span class="badge text-bg-{{ report.badge }}">{{ report.status }}</span></td>
+                <td class="text-end"><a href="{% url 'admin_report_detail' report.id %}" class="btn btn-outline-green btn-sm">Review</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% load static %}
+<footer class="site-footer">
+    <div class="container">
+        <div class="row g-4">
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <a class="footer-logo" href="{% url 'home' %}"><img src="{% static 'images/logo.svg' %}" alt="">Sajha Share</a>
+                <p class="footer-text">A free community platform for borrowing and sharing everyday items in Kathmandu Valley.</p>
+            </div>
+
+            <div class="col-6 col-md-3 col-lg-2 offset-lg-1">
+                <h6 class="footer-heading">Platform</h6>
+                <ul class="footer-links">
+                    <li><a href="{% url 'browse_items' %}">Browse Items</a></li>
+                    <li><a href="{% url 'i_need' %}">I Need</a></li>
+                    <li><a href="{% url 'home' %}#how-it-works">How It Works</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-md-3 col-lg-2">
+                <h6 class="footer-heading">Information</h6>
+                <ul class="footer-links">
+                    <li><a href="{% url 'about' %}">About Us</a></li>
+                    <li><a href="{% url 'safety' %}">Safety Guidelines</a></li>
+                    <li><a href="{% url 'damage_policy' %}">Damage Policy</a></li>
+                    <li><a href="{% url 'terms' %}">Terms and Conditions</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-md-3 col-lg-2">
+                <h6 class="footer-heading">Account</h6>
+                <ul class="footer-links">
+                    <li><a href="{% url 'login' %}">Login</a></li>
+                    <li><a href="{% url 'register' %}">Register</a></li>
+                    <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            &copy; {% now "Y" %} Sajha Share. A final-year university project.
+        </div>
+    </div>
+</footer>

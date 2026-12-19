@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ item.name }} - Sajha Share{% endblock %}
+
+{% block content %}
+<section class="section-space">
+    <div class="container">
+        <nav class="mb-4 trust-note">
+            <a href="{% url 'browse_items' %}" class="link-green">Browse Items</a> / {{ item.category }} / {{ item.name }}
+        </nav>
+
+        <div class="row g-5">
+            <div class="col-lg-6">
+                <div class="detail-image"><img id="mainPhoto" src="{{ item.images.0 }}" alt="{{ item.name }}"></div>
+                {% if item.images|length > 1 %}
+                <div class="thumbs">
+                    {% for photo in item.images %}
+                    <button type="button" class="thumb {% if forloop.first %}active{% endif %}" onclick="showPhoto('{{ photo }}', this)">
+                        <img src="{{ photo }}" alt="Photo {{ forloop.counter }} of {{ item.name }}">
+                    </button>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="col-lg-6">
+                <h1 class="h2">{{ item.name }}</h1>
+                <p class="mb-3">
+                    <span class="condition-badge condition-{{ item.condition|slugify }}">{{ item.condition }}</span>
+                    <span class="condition-badge">{{ item.status }}</span>
+                </p>
+                <p>{{ item.description }}</p>
+
+                <ul class="detail-list mb-4">
+                    <li><span>Category</span><span>{{ item.category }}</span></li>
+                    <li><span>Location</span><span>{{ item.locality }}, {{ item.city }}</span></li>
+                    <li><span>Longest loan</span><span>{{ item.max_days }} days</span></li>
+                    <li><span>Pickup</span><span>{{ item.pickup }}</span></li>
+                </ul>
+
+                <div class="card-box mb-4">
+                    <div class="d-flex gap-3 align-items-center">
+                        {% include 'components/avatar.html' with person=owner %}
+                        <div class="flex-grow-1">
+                            <strong>{{ owner.full_name }}</strong><br>
+                            <small class="text-muted">Member since {{ owner.date_joined|date:"F Y" }}</small>
+                            {% if owner.id_status == 'approved' %}<br><span class="condition-badge">ID reviewed</span>{% endif %}
+                        </div>
+                        <a href="{% url 'public_profile' owner.id %}" class="link-green">View profile</a>
+                    </div>
+                    <p class="trust-note mt-3 mb-0">Contact details are shared only after the owner approves your request.</p>
+                </div>
+
+                {% if is_owner %}
+                    <div class="alert alert-info">This is your listing.</div>
+                    <a href="{% url 'item_edit' item.id %}" class="btn btn-green">Edit Listing</a>
+                {% elif item.status == 'Borrowed' %}
+                    <div class="alert alert-warning">This item is currently borrowed. Please check again soon.</div>
+                {% elif user.is_authenticated and not can_act %}
+                    <div class="alert alert-warning">You can borrow items after an administrator approves your account. <a href="{% url 'verification' %}" class="link-green">View verification status</a></div>
+                {% elif user.is_authenticated %}
+                    <div class="card-box">
+                        <h2 class="h5">Request to borrow</h2>
+                        <form method="post" action="{% url 'send_request' item.id %}">
+                            {% csrf_token %}
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <label class="form-label" for="from_date">From</label>
+                                    <input type="date" id="from_date" name="from_date" class="form-control" required>
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label" for="to_date">To</label>
+                                    <input type="date" id="to_date" name="to_date" class="form-control" required>
+                                    <div class="form-text">Up to {{ item.max_days }} days.</div>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label" for="note">Message to the owner</label>
+                                    <textarea id="note" name="note" rows="3" class="form-control" placeholder="Say why you need it and when you can collect it"></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <p class="trust-note mb-2">If the owner approves, you will both sign a short <a href="{% url 'damage_policy' %}" class="link-green">borrowing agreement</a> before the handover.</p>
+                                    <button type="submit" class="btn btn-green w-100">Send Request</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                {% else %}
+                    <div class="card-box">
+                        <p>Log in to send a borrow request.</p>
+                        <a href="{% url 'login' %}" class="btn btn-green">Login</a>
+                        <a href="{% url 'register' %}" class="btn btn-outline-green">Register</a>
+                    </div>
+                {% endif %}
+
+                {% if not is_owner %}
+                <p class="mt-3"><a href="{% url 'report_form' 'item' item.id %}" class="trust-note">Report this listing</a></p>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if similar_items %}
+        <h2 class="h4 mt-5 mb-3">More in {{ item.category }}</h2>
+        <div class="row g-3 g-lg-4">
+            {% for item in similar_items %}
+            <div class="col-6 col-lg-3">{% include 'components/item_card.html' %}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>setupDates('from_date', 'to_date');</script>
+{% endblock %}

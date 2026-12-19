@@ -1,0 +1,12 @@
+<a href="{% url 'item_detail' item.id %}" class="item-card">
+    <div class="item-image">
+        <img src="{{ item.image }}" alt="{{ item.name }}" loading="lazy">
+        <span class="item-chip">{{ item.condition }}</span>
+        {% if item.status == 'Borrowed' %}<span class="item-chip lent">Lent out</span>{% endif %}
+    </div>
+    <div class="item-body">
+        <h3 class="item-name">{{ item.name }}</h3>
+        <p class="item-meta">{{ item.category }}</p>
+        <p class="item-meta item-place">{{ item.locality }}, {{ item.city }}</p>
+    </div>
+</a>

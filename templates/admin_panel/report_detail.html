@@ -1,0 +1,45 @@
+{% extends 'admin_panel/admin_base.html' %}
+
+{% block title %}Review Report{% endblock %}
+{% block page_title %}Review Report{% endblock %}
+
+{% block admin_content %}
+<a href="{% url 'admin_reports' %}" class="link-green">&larr; All reports</a>
+<div class="admin-card mt-3" style="max-width: 760px;">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+        <h2 class="h5 mb-0">{{ report.kind }}: {{ report.target }}</h2>
+        <span class="badge text-bg-{{ report.badge }}">{{ report.status }}</span>
+    </div>
+    <ul class="detail-list mb-3">
+        <li><span>Reason</span><span>{{ report.reason }}</span></li>
+        <li><span>Reported by</span><span>{{ report.reported_by }}</span></li>
+        <li><span>Date</span><span>{{ report.date }}</span></li>
+    </ul>
+    <p class="mb-1 text-muted">Details from the reporter</p>
+    <p>{{ report.details }}</p>
+
+    {% if report.kind == 'Damage dispute' %}
+    <div class="demo-note">
+        <strong>Records to check for a damage dispute</strong>
+        <ul class="mb-0">
+            <li>The signed borrowing agreement</li>
+            <li>The condition recorded at handover and at return</li>
+            <li>The messages between the two members</li>
+        </ul>
+    </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'demo_action' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{% url 'admin_reports' %}">
+        <label for="note" class="form-label">Admin note</label>
+        <textarea id="note" rows="3" class="form-control mb-3" placeholder="Write what you decided and why"></textarea>
+        <div class="d-flex flex-wrap gap-2">
+            <button type="submit" name="message" value="Content removed and report closed" class="btn btn-green">Remove content</button>
+            <button type="submit" name="message" value="Warning sent to the user" class="btn btn-outline-secondary">Warn user</button>
+            <button type="submit" name="message" value="A message was sent to both members" class="btn btn-outline-secondary">Contact both members</button>
+            <button type="submit" name="message" value="Report dismissed" class="btn btn-outline-secondary">Dismiss report</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

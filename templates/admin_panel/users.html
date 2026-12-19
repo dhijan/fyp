@@ -1,0 +1,35 @@
+{% extends 'admin_panel/admin_base.html' %}
+
+{% block title %}Users{% endblock %}
+{% block page_title %}Users{% endblock %}
+
+{% block admin_content %}
+<div class="admin-card">
+    <div class="table-scroll">
+    <table class="table admin-table align-middle mb-0">
+        <thead><tr><th>Name</th><th>Email</th><th>Area</th><th>Joined</th><th>ID review</th><th>Listings</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.area }}</td>
+                <td>{{ user.joined }}</td>
+                <td>{{ user.id_status }}</td>
+                <td>{{ user.listing_count }}</td>
+                <td><span class="badge text-bg-{% if user.status == 'Active' %}success{% else %}danger{% endif %}">{{ user.status }}</span></td>
+                <td class="text-end">
+                    <form method="post" action="{% url 'demo_action' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="message" value="{% if user.status == 'Active' %}{{ user.name }} was suspended{% else %}{{ user.name }} was reactivated{% endif %}">
+                        <input type="hidden" name="next" value="{% url 'admin_users' %}">
+                        <button type="submit" class="btn btn-outline-secondary btn-sm">{% if user.status == 'Active' %}Suspend{% else %}Reactivate{% endif %}</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</div>
+{% endblock %}

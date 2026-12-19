@@ -1,0 +1,50 @@
+{% extends 'admin_panel/admin_base.html' %}
+
+{% block title %}Overview{% endblock %}
+{% block page_title %}Overview{% endblock %}
+
+{% block admin_content %}
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl"><div class="admin-stat"><div class="number">{{ user_count }}</div>Registered users</div></div>
+    <div class="col-6 col-xl"><div class="admin-stat"><div class="number">{{ item_count }}</div>Item listings</div></div>
+    <div class="col-6 col-xl"><div class="admin-stat"><div class="number">{{ need_count }}</div>Open I Need requests</div></div>
+    <div class="col-6 col-xl"><div class="admin-stat"><div class="number">{{ open_report_count }}</div>Reports to review</div></div>
+    <div class="col-6 col-xl"><div class="admin-stat"><div class="number">{{ pending_verifications|length }}</div>Verifications waiting</div></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-xl-7">
+        <div class="admin-card">
+            <div class="d-flex justify-content-between mb-2"><h2 class="h5 mb-0">Reports waiting for review</h2><a href="{% url 'admin_reports' %}" class="link-green">All reports</a></div>
+            <div class="table-scroll">
+            <table class="table admin-table mb-0">
+                <thead><tr><th>Type</th><th>About</th><th>Reason</th><th></th></tr></thead>
+                <tbody>
+                    {% for report in open_reports %}
+                    <tr><td>{{ report.kind }}</td><td>{{ report.target }}</td><td>{{ report.reason }}</td><td><a href="{% url 'admin_report_detail' report.id %}" class="btn btn-outline-green btn-sm">Review</a></td></tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="text-muted">Nothing to review.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-5">
+        <div class="admin-card mb-4">
+            <div class="d-flex justify-content-between mb-2"><h2 class="h5 mb-0">Verification requests</h2><a href="/admin/accounts/user/?id_status__exact=pending" class="link-green">All</a></div>
+            {% for v in pending_verifications %}
+            <div class="d-flex justify-content-between align-items-center py-2 border-bottom"><span>{{ v.full_name }}</span><a href="/admin/accounts/user/{{ v.id }}/change/" class="btn btn-outline-green btn-sm">Review</a></div>
+            {% empty %}
+            <p class="text-muted mb-0">Nothing waiting.</p>
+            {% endfor %}
+        </div>
+        <div class="admin-card">
+            <h2 class="h5">Newest members</h2>
+            {% for user in recent_users %}
+            <div class="d-flex justify-content-between py-2 border-bottom"><span>{{ user.full_name }}</span><span class="text-muted">{{ user.date_joined|date:"F Y" }}</span></div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

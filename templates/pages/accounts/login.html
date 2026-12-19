@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login - Sajha Share{% endblock %}
+
+{% block content %}
+<section class="section-space">
+    <div class="container">
+        <div class="auth-split">
+            <div class="auth-art">
+                <img src="{% static 'images/hero/hero.svg' %}" alt="">
+                <h2 class="h4 mt-4 mb-0">Your neighbours have what you need.</h2>
+                <p>Borrow a ladder for a day, lend a drill you rarely use. Free, and built on trust.</p>
+            </div>
+            <div class="auth-form">
+            <h1 class="h3">Welcome back</h1>
+            <p>Log in to borrow, lend and manage your items.</p>
+
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next }}">
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com" value="{{ email }}" required>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between"><label for="password" class="form-label">Password</label><a href="{% url 'forgot_password' %}" class="link-green small">Forgot password?</a></div>
+                    <div class="input-group">
+                        <input type="password" id="password" name="password" class="form-control" required>
+                        <button type="button" class="btn btn-outline-secondary" onclick="togglePassword('password', this)" aria-label="Show password">Show</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-green w-100">Login</button>
+            </form>
+
+            <p class="mt-4 mb-1 text-center">New here? <a href="{% url 'register' %}" class="link-green">Create an account</a></p>
+            <p class="mb-0 text-center"><a href="{% url 'admin:index' %}" class="trust-note">Administrator? Open the admin site</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

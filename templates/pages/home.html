@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sajha Share - Borrow what you need. Share what you have.{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="eyebrow">Free sharing in Kathmandu Valley</span>
+                <h1>Borrow what you need. <span>Share what you have.</span></h1>
+                <p class="hero-text">Find everyday items from people in your community, or share something you rarely use.</p>
+
+                <form action="{% url 'browse_items' %}" method="get" class="hero-search">
+                    <input type="text" name="q" class="form-control" placeholder="What do you need? e.g. ladder" aria-label="Search items">
+                    <select name="area" class="form-select" aria-label="Area">
+                        <option value="">All areas</option>
+                        {% for area in areas %}
+                        <option value="{{ area }}">{{ area }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-green">Search</button>
+                </form>
+
+                <div class="hero-links">
+                    <span>Have something to share? <a href="{% url 'item_create' %}" class="link-green">List an Item</a></span>
+                    <span>Cannot find it? <a href="{% url 'need_create' %}" class="link-green">Post an I Need request</a></span>
+                </div>
+
+                <ul class="hero-points">
+                    <li>No prices, no payments</li>
+                    <li>Accounts reviewed by an admin</li>
+                    <li>Signed borrowing agreement</li>
+                </ul>
+            </div>
+            <div class="col-lg-6">
+                <img src="{% static 'images/hero/hero.svg' %}" alt="Two neighbours sharing a box in front of their houses" class="hero-image">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-space">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Categories</span>
+                <h2>Browse by category</h2>
+            </div>
+        </div>
+        <div class="category-grid">
+            {% for category in categories %}
+            {% include 'components/category_card.html' %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section-space section-white">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">New on Sajha Share</span>
+                <h2>Recently shared</h2>
+            </div>
+            <a href="{% url 'browse_items' %}" class="link-green">View all &rarr;</a>
+        </div>
+        <div class="row g-3 g-lg-4">
+            {% for item in recent_items %}
+            <div class="col-6 col-lg-3">
+                {% include 'components/item_card.html' %}
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="empty-state">
+                    <img src="{% static 'images/categories/other-everyday-items.svg' %}" alt="">
+                    <h3>Nothing has been shared yet</h3>
+                    <p>Be the first to list an item for your community.</p>
+                    <a href="{% url 'item_create' %}" class="btn btn-green">List an Item</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section-space" id="how-it-works">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Simple steps</span>
+                <h2>How it works</h2>
+            </div>
+        </div>
+        <div class="row g-4 steps">
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-icon"><img src="{% static 'images/icons/search.svg' %}" alt=""></div>
+                    <div class="step-number">STEP 01</div>
+                    <h3>Find or Request</h3>
+                    <p>Search for an item or post what you need.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-icon"><img src="{% static 'images/icons/chat.svg' %}" alt=""></div>
+                    <div class="step-number">STEP 02</div>
+                    <h3>Connect</h3>
+                    <p>Send a request and message the owner to agree on a time.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-icon"><img src="{% static 'images/icons/return.svg' %}" alt=""></div>
+                    <div class="step-number">STEP 03</div>
+                    <h3>Borrow and Return</h3>
+                    <p>Complete the handover and return the item responsibly.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="pb-5">
+    <div class="container">
+        <div class="cta-band">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-5">
+                    <h2>Can't find what you need?</h2>
+                    <p class="mt-3 mb-4">Post an I Need request and let people in your community know what you are looking for. Someone nearby may have it.</p>
+                    <a href="{% url 'need_create' %}" class="btn btn-green">Post an I Need Request</a>
+                </div>
+                <div class="col-lg-7">
+                    {% for need in recent_requests %}
+                        {% include 'components/request_card.html' %}
+                    {% empty %}
+                        <p class="mb-0">No open requests right now.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-space section-white">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Trust</span>
+                <h2>Trust and safety</h2>
+            </div>
+            <a href="{% url 'safety' %}" class="link-green">Read the safety guidelines &rarr;</a>
+        </div>
+        <div class="row g-4 trust-list">
+            <div class="col-md-4">
+                <div class="trust-card">
+                    <div class="step-icon"><img src="{% static 'images/icons/shield.svg' %}" alt=""></div>
+                    <h3>Reviewed Accounts</h3>
+                    <p>New members are reviewed by an administrator, using an ID photo and a selfie, before they can borrow or list.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="trust-card">
+                    <div class="step-icon"><img src="{% static 'images/icons/agreement.svg' %}" alt=""></div>
+                    <h3>Condition Records</h3>
+                    <p>Both members sign a short borrowing agreement, and the item's condition is recorded at handover and at return.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="trust-card">
+                    <div class="step-icon"><img src="{% static 'images/icons/star.svg' %}" alt=""></div>
+                    <h3>Community Reviews</h3>
+                    <p>Borrowers and owners leave feedback after each borrowing.</p>
+                </div>
+            </div>
+        </div>
+        <p class="trust-note mt-4 mb-0">Administrator review does not guarantee anyone's identity, and we cannot guarantee the safety of any borrowing.</p>
+    </div>
+</section>
+
+{% endblock %}

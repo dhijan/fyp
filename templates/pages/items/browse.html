@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Browse Items - Sajha Share{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <div class="container">
+        <h1>Browse Items</h1>
+        <p>Find everyday items shared by people in Kathmandu Valley.</p>
+    </div>
+</div>
+
+<section class="section-space">
+    <div class="container">
+        <form method="get" class="filter-box" id="filterForm">
+            <div class="row g-2">
+                <div class="col-12 col-lg-3">
+                    <input type="text" name="q" class="form-control" placeholder="Search items" value="{{ keyword }}">
+                </div>
+                <div class="col-6 col-lg-3">
+                    <select name="category" class="form-select">
+                        <option value="">All categories</option>
+                        {% for category in categories %}
+                        <option value="{{ category.slug }}" {% if category.slug == selected_category %}selected{% endif %}>{{ category.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <select name="area" class="form-select">
+                        <option value="">All areas</option>
+                        {% for area in areas %}
+                        <option value="{{ area }}" {% if area == selected_area %}selected{% endif %}>{{ area }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <select name="condition" class="form-select">
+                        <option value="">Any condition</option>
+                        {% for condition in conditions %}
+                        <option value="{{ condition }}" {% if condition == selected_condition %}selected{% endif %}>{{ condition }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-6 col-lg-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-green flex-grow-1">Search</button>
+                    <a href="{% url 'browse_items' %}" class="btn btn-outline-green" title="Clear filters">Clear</a>
+                </div>
+            </div>
+        </form>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <span class="text-muted">{{ total_found }} item{{ total_found|pluralize }} found</span>
+            <div class="d-flex align-items-center gap-2">
+                <label for="sort" class="text-muted">Sort by</label>
+                <select id="sort" name="sort" form="filterForm" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
+                    <option value="newest" {% if selected_sort == 'newest' %}selected{% endif %}>Newest first</option>
+                    <option value="oldest" {% if selected_sort == 'oldest' %}selected{% endif %}>Oldest first</option>
+                    <option value="name" {% if selected_sort == 'name' %}selected{% endif %}>Name A to Z</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row g-3 g-lg-4">
+            {% for item in items %}
+            <div class="col-6 col-md-4 col-lg-3">
+                {% include 'components/item_card.html' %}
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="empty-state">
+                    <img src="{% static 'images/categories/other-everyday-items.svg' %}" alt="">
+                    <h2 class="h5 mt-3">No items match your search</h2>
+                    <p>Try different words, or post an I Need request so the community can help.</p>
+                    <a href="{% url 'need_create' %}" class="btn btn-green">Post an I Need Request</a>
+                    {% if keyword %}
+                        {% if user.is_authenticated %}
+                        <form method="post" action="{% url 'item_alerts' %}" class="mt-3">
+                            {% csrf_token %}
+                            <input type="hidden" name="keyword" value="{{ keyword }}">
+                            <button type="submit" class="btn btn-outline-green">Notify me when "{{ keyword }}" is listed</button>
+                        </form>
+                        {% else %}
+                        <p class="mt-3 mb-0 trust-note"><a href="{% url 'login' %}" class="link-green">Log in</a> to get a notification when someone lists "{{ keyword }}".</p>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% include 'components/pagination.html' %}
+    </div>
+</section>
+{% endblock %}

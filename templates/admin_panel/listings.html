@@ -1,0 +1,33 @@
+{% extends 'admin_panel/admin_base.html' %}
+
+{% block title %}Listings{% endblock %}
+{% block page_title %}Listings{% endblock %}
+
+{% block admin_content %}
+<div class="admin-card">
+    <div class="table-scroll">
+    <table class="table admin-table align-middle mb-0">
+        <thead><tr><th>Item</th><th>Category</th><th>Owner</th><th>Area</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td><a href="{% url 'item_detail' item.id %}" class="link-green">{{ item.name }}</a></td>
+                <td>{{ item.category }}</td>
+                <td>{{ item.owner_name }}</td>
+                <td>{{ item.city }}</td>
+                <td><span class="badge text-bg-{% if item.status == 'Available' %}success{% elif item.status == 'Borrowed' %}primary{% else %}secondary{% endif %}">{{ item.status }}</span></td>
+                <td class="text-end">
+                    <form method="post" action="{% url 'demo_action' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="message" value="{{ item.name }} was hidden from the public">
+                        <input type="hidden" name="next" value="{% url 'admin_listings' %}">
+                        <button type="submit" class="btn btn-outline-secondary btn-sm">Hide</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</div>
+{% endblock %}

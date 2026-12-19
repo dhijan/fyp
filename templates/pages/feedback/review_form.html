@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Leave a Review - Sajha Share{% endblock %}
+
+{% block content %}
+<section class="section-space">
+    <div class="container">
+        <div class="auth-wrap auth-wide card-box">
+            <h1 class="h3">Leave a review</h1>
+            <p>How was your borrowing of <strong>{{ borrow.item_name }}</strong> with {{ borrow.other_name }}? Your review is shown on their public profile.</p>
+            <form method="post">
+                {% csrf_token %}
+                <label class="form-label">Your rating</label>
+                <div class="rating-input mb-3">
+                    <input type="radio" id="star5" name="rating" value="5" checked><label for="star5">&#9733;</label>
+                    <input type="radio" id="star4" name="rating" value="4"><label for="star4">&#9733;</label>
+                    <input type="radio" id="star3" name="rating" value="3"><label for="star3">&#9733;</label>
+                    <input type="radio" id="star2" name="rating" value="2"><label for="star2">&#9733;</label>
+                    <input type="radio" id="star1" name="rating" value="1"><label for="star1">&#9733;</label>
+                </div>
+                <div class="mb-3">
+                    <label for="comment" class="form-label">Your feedback</label>
+                    <textarea id="comment" name="comment" rows="4" class="form-control" maxlength="500" placeholder="Was the item as described? Was it easy to arrange?" required></textarea>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-green">Submit Review</button>
+                    <a href="{% url 'request_detail' borrow.id %}" class="btn btn-outline-green">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

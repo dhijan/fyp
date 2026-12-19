@@ -1,0 +1,89 @@
+{% extends 'account_base.html' %}
+
+{% block title %}Borrowing Agreement - Sajha Share{% endblock %}
+
+{% block account_content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 no-print">
+    <a href="{% url 'request_detail' borrow.id %}" class="link-green">&larr; Back to request</a>
+    <button type="button" class="btn btn-outline-green btn-sm" onclick="window.print()">Print or save as PDF</button>
+</div>
+
+{% if state == 'not_ready' %}
+<div class="alert alert-info no-print">This is a preview. The agreement becomes active when the owner approves the request.</div>
+{% endif %}
+
+<div class="agreement-paper">
+    <h1 class="h3">Borrowing Agreement</h1>
+    <p class="text-muted">Sajha Share community agreement, request number {{ borrow.id }}</p>
+
+    <ul class="detail-list mb-3">
+        <li><span>Owner (lender)</span><span>{{ owner_name }}</span></li>
+        <li><span>Borrower</span><span>{{ borrower_name }}</span></li>
+        <li><span>Item</span><span>{{ borrow.item_name }}</span></li>
+        <li><span>Borrowing dates</span><span>{{ borrow.dates }}</span></li>
+        <li><span>Pickup</span><span>{{ item.pickup }}</span></li>
+    </ul>
+
+    <h2>1. The borrower agrees to</h2>
+    <ul>
+        <li>use the item only for its normal purpose and take good care of it;</li>
+        <li>not lend the item to anyone else;</li>
+        <li>return it clean, on the agreed date and in the same condition, apart from normal wear;</li>
+        <li>tell the owner straight away if the item is damaged or lost.</li>
+    </ul>
+
+    <h2>2. The owner agrees to</h2>
+    <ul>
+        <li>describe the item honestly and hand over an item that is safe to use;</li>
+        <li>be available at the agreed time and place;</li>
+        <li>record the item's condition fairly at handover and at return.</li>
+    </ul>
+
+    <h2>3. Condition records</h2>
+    <p>Both members confirm the item's condition when it is handed over and when it is returned. These records are the main evidence if there is a disagreement.</p>
+
+    <h2>4. Damage or loss</h2>
+    <p>The borrower is responsible for damage or loss that happens during the loan beyond normal wear. The members agree a fair solution together: repair, replacement or a fair payment based on the item's value and condition. Any payment is made directly between the members.</p>
+
+    <h2>5. No fees</h2>
+    <p>This loan is free. Nobody pays a rental price or a platform fee.</p>
+
+    <h2>6. The platform's role</h2>
+    <p>Sajha Share connects the two members. It is not a party to the loan and does not insure the item. If the members cannot agree, either of them can report the problem to the administrators, who can review the records and help find a fair solution. See the <a href="{% url 'damage_policy' %}" class="link-green">Damage Policy</a>.</p>
+
+    <p class="trust-note mt-4">This is a simple community agreement written in plain language. It is not a legal document prepared by a lawyer.</p>
+
+    <h2>Signatures</h2>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="sign-box {% if owner_signed %}signed{% endif %}">
+                <strong>Owner: {{ owner_name }}</strong><br>
+                {% if owner_signed %}Signed{% else %}Not signed yet{% endif %}
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="sign-box {% if borrower_signed %}signed{% endif %}">
+                <strong>Borrower: {{ borrower_name }}</strong><br>
+                {% if borrower_signed %}Signed{% else %}Not signed yet{% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if state == 'waiting_you' %}
+<div class="card-box mt-4 no-print">
+    <h2 class="h5">Your signature</h2>
+    <form method="post" action="{% url 'request_action' borrow.id %}">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="sign">
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="read" required>
+            <label class="form-check-label" for="read">I have read this agreement and I agree to it.</label>
+        </div>
+        <button type="submit" class="btn btn-green">Sign Agreement</button>
+    </form>
+</div>
+{% elif state == 'waiting_other' %}
+<div class="alert alert-info mt-4 no-print">You have signed. Waiting for the other member to sign before the handover.</div>
+{% endif %}
+{% endblock %}

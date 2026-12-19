@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% with current=request.resolver_match.url_name %}
+<section class="account-area">
+    <div class="container">
+        <div class="row g-4">
+            <aside class="col-lg-3 no-print">
+                <nav class="account-nav">
+                    <a href="{% url 'dashboard' %}" class="{% if current == 'dashboard' %}active{% endif %}">Dashboard</a>
+                    <a href="{% url 'my_listings' %}" class="{% if current == 'my_listings' or current == 'item_edit' or current == 'item_create' %}active{% endif %}">My Listings</a>
+                    <a href="{% url 'requests_received' %}" class="{% if current == 'requests_received' %}active{% endif %}">Requests Received</a>
+                    <a href="{% url 'requests_sent' %}" class="{% if current == 'requests_sent' %}active{% endif %}">My Borrow Requests</a>
+                    <a href="{% url 'my_needs' %}" class="{% if current == 'my_needs' or current == 'need_edit' %}active{% endif %}">My I Need Requests</a>
+                    <a href="{% url 'item_alerts' %}" class="{% if current == 'item_alerts' %}active{% endif %}">Item Alerts</a>
+                    <a href="{% url 'inbox' %}" class="{% if current == 'inbox' %}active{% endif %}">Messages</a>
+                    <a href="{% url 'my_reports' %}" class="{% if current == 'my_reports' %}active{% endif %}">My Reports</a>
+                    <a href="{% url 'notifications' %}" class="{% if current == 'notifications' %}active{% endif %}">Notifications</a>
+                    <a href="{% url 'profile' %}" class="{% if current == 'profile' or current == 'profile_edit' %}active{% endif %}">My Profile</a>
+                    <a href="{% url 'verification' %}" class="{% if current == 'verification' %}active{% endif %}">Verification</a>
+                </nav>
+            </aside>
+            <div class="col-lg-9">
+                {% block account_content %}{% endblock %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endwith %}
+{% endblock %}

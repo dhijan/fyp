@@ -1,0 +1,30 @@
+{% extends 'admin_panel/admin_base.html' %}
+{% load static %}
+
+{% block title %}Admin Login{% endblock %}
+
+{% block shell %}
+<div class="admin-login-wrap">
+    <div class="admin-login-card">
+        <a href="{% url 'admin_login' %}" class="admin-brand text-dark">Sajha Share</a>
+        <span class="admin-tag">Admin Panel</span>
+        <h1 class="h4 mt-4">Administrator login</h1>
+        <p class="trust-note">This area is for platform administrators only.</p>
+        {% include 'components/messages.html' %}
+        <div class="demo-note">Demo mode: type any email and password.</div>
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="email" class="form-label">Admin email</label>
+                <input type="email" id="email" name="email" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" id="password" name="password" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-green w-100">Login</button>
+        </form>
+        <p class="mt-3 mb-0 text-center"><a href="{% url 'home' %}" class="link-green">Back to website</a></p>
+    </div>
+</div>
+{% endblock %}

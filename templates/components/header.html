@@ -1,0 +1,60 @@
+{% load static %}
+<header class="site-header">
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+
+            <a class="navbar-brand site-logo" href="{% url 'home' %}"><img src="{% static 'images/logo.svg' %}" alt="">Sajha Share</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#mainMenu" aria-controls="mainMenu"
+                    aria-expanded="false" aria-label="Open menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainMenu">
+
+                <ul class="navbar-nav me-auto ms-lg-4">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'browse_items' %}active{% endif %}"
+                           href="{% url 'browse_items' %}">Browse Items</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'i_need' %}active{% endif %}"
+                           href="{% url 'i_need' %}">I Need</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}#how-it-works">How It Works</a>
+                    </li>
+                </ul>
+
+                <div class="header-actions">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'notifications' %}" class="header-text-link">Notifications{% if unread_notifications %}<span class="notice-count">{{ unread_notifications }}</span>{% endif %}</a>
+                        <a href="{% url 'dashboard' %}" class="btn btn-outline-green">Dashboard</a>
+                        <div class="dropdown">
+                            <a href="#" class="header-text-link dropdown-toggle" data-bs-toggle="dropdown">{{ user.full_name }}</a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="{% url 'profile' %}">My Profile</a></li>
+                                <li><a class="dropdown-item" href="{% url 'my_listings' %}">My Listings</a></li>
+                                <li><a class="dropdown-item" href="{% url 'requests_received' %}">Requests</a></li>
+                                <li><a class="dropdown-item" href="{% url 'inbox' %}">Messages</a></li>
+                                {% if user.is_staff %}<li><a class="dropdown-item" href="{% url 'admin:index' %}">Admin site</a></li>{% endif %}
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form method="post" action="{% url 'logout' %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="dropdown-item">Log out</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="btn btn-outline-green">Login</a>
+                        <a href="{% url 'register' %}" class="btn btn-green">Register</a>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+    </nav>
+</header>

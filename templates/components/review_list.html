@@ -1,0 +1,17 @@
+<div class="card-box">
+    {% if reviews %}
+    <p class="mb-3"><span class="stars">{{ rating_stars }}</span> {{ rating_average }} out of 5 &middot; {{ reviews|length }} review{{ reviews|length|pluralize }}</p>
+    {% for review in reviews %}
+    <div class="review-row">
+        <div class="d-flex justify-content-between gap-2">
+            <span><span class="stars">{{ review.stars }}</span> <a href="{% url 'public_profile' review.reviewer_id %}" class="link-green">{{ review.reviewer.full_name }}</a></span>
+            <small class="text-muted">{{ review.created_at|date:"d M Y" }}</small>
+        </div>
+        <small class="text-muted">{{ review.borrow.item.name }}</small>
+        <p class="mb-0">{{ review.comment }}</p>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p class="text-muted mb-0">No reviews yet. Reviews appear after a completed borrowing.</p>
+    {% endif %}
+</div>

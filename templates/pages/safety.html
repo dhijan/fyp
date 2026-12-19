@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Safety Guidelines - Sajha Share{% endblock %}
+
+{% block content %}
+<section class="section-space">
+    <div class="container info-page">
+        <h1>Safety Guidelines</h1>
+        <p class="mt-4">Please follow these simple tips when you borrow or lend an item.</p>
+        <ul class="info-list">
+            <li>Meet in a public or well-known place for the handover when possible.</li>
+            <li>Check the item together and agree on its condition before and after borrowing.</li>
+            <li>Agree on the return date and place clearly.</li>
+            <li>Read and sign the borrowing agreement before the handover.</li>
+            <li>If something is damaged, tell the owner straight away. See the <a href="{% url 'damage_policy' %}" class="link-green">damage policy</a>.</li>
+            <li>Do not share more personal information than you need to.</li>
+            <li>Report any listing or user that looks suspicious.</li>
+        </ul>
+        <p>
+            New members are reviewed by an administrator using an ID photo and a selfie. This review helps, but it does not
+            guarantee who a person is, and the platform cannot guarantee the safety of any borrowing.
+        </p>
+    </div>
+</section>
+{% endblock %}

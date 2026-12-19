@@ -1,0 +1,20 @@
+{% extends 'account_base.html' %}
+{% load humanize %}
+
+{% block title %}Notifications - Sajha Share{% endblock %}
+
+{% block account_content %}
+<h1 class="h3 mb-3">Notifications</h1>
+<div>
+    {% for note in notifications %}
+    <div class="list-row {% if not note.is_read %}unread{% endif %}">
+        <div>
+            <div>{% if note.link %}<a href="{{ note.link }}" class="link-green">{{ note.text }}</a>{% else %}{{ note.text }}{% endif %}</div>
+            <small class="text-muted">{{ note.created_at|naturaltime }}</small>
+        </div>
+    </div>
+    {% empty %}
+    <div class="empty-state">You have no notifications yet.</div>
+    {% endfor %}
+</div>
+{% endblock %}

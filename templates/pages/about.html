@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - Sajha Share{% endblock %}
+
+{% block content %}
+<section class="section-space">
+    <div class="container">
+        <div class="info-hero">
+        <div class="info-page">
+        <span class="eyebrow">About Sajha Share</span>
+        <h1>Sharing makes a neighbourhood stronger</h1>
+        <p class="mt-4">
+            Sajha Share is a free community platform where people in Kathmandu Valley can borrow
+            everyday items from their neighbours and lend things they rarely use.
+        </p>
+        <p>
+            Instead of buying a tool you only need once, you can find someone nearby who is happy to lend it.
+            There are no prices and no payments. It is built on community sharing, not renting.
+        </p>
+        <p>
+            This website is a final-year university project. Currently it covers Kathmandu, Lalitpur and Bhaktapur.
+        </p>
+        </div>
+        <img src="{% static 'images/hero/hero.svg' %}" alt="Two neighbours sharing a box in front of their houses">
+        </div>
+    </div>
+</section>
+{% endblock %}

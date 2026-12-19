@@ -1,0 +1,51 @@
+{% extends 'admin_panel/admin_base.html' %}
+
+{% block title %}Categories and Areas{% endblock %}
+{% block page_title %}Categories and Areas{% endblock %}
+
+{% block admin_content %}
+<div class="demo-note">Categories and areas now live in the database. To really add, edit or hide them, use the Django admin at <a href="/admin/" class="link-green">/admin/</a>.</div>
+<div class="row g-4">
+    <div class="col-xl-7">
+        <div class="admin-card">
+            <h2 class="h5">Categories</h2>
+            <table class="table admin-table align-middle">
+                <thead><tr><th>Name</th><th>Items</th><th>Shown on site</th><th></th></tr></thead>
+                <tbody>
+                    {% for category in categories %}
+                    <tr>
+                        <td>{{ category.name }}</td>
+                        <td>{{ category.item_count }}</td>
+                        <td>{% if category.is_active %}Yes{% else %}Hidden{% endif %}</td>
+                        <td class="text-end"><button type="button" class="btn btn-outline-secondary btn-sm" disabled>Edit</button></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <form method="post" action="{% url 'demo_action' %}" class="d-flex gap-2">
+                {% csrf_token %}
+                <input type="hidden" name="message" value="Category added">
+                <input type="hidden" name="next" value="{% url 'admin_categories' %}">
+                <input type="text" class="form-control" placeholder="New category name" required>
+                <button type="submit" class="btn btn-green text-nowrap">Add Category</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-xl-5">
+        <div class="admin-card">
+            <h2 class="h5">Areas</h2>
+            <p class="trust-note">More areas can be added here as the platform grows.</p>
+            {% for area in areas %}
+            <div class="py-2 border-bottom">{{ area }}</div>
+            {% endfor %}
+            <form method="post" action="{% url 'demo_action' %}" class="d-flex gap-2 mt-3">
+                {% csrf_token %}
+                <input type="hidden" name="message" value="Area added">
+                <input type="hidden" name="next" value="{% url 'admin_categories' %}">
+                <input type="text" class="form-control" placeholder="New area name" required>
+                <button type="submit" class="btn btn-green text-nowrap">Add Area</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

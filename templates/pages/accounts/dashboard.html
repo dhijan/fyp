@@ -1,0 +1,57 @@
+{% extends 'account_base.html' %}
+{% load humanize %}
+
+{% block title %}Dashboard - Sajha Share{% endblock %}
+
+{% block account_content %}
+<h1 class="h3">Hello, {{ user.full_name }}</h1>
+<p class="text-muted">Here is a quick look at your activity.</p>
+
+<div class="row g-4 mb-4">
+    <div class="col-6 col-md-3"><div class="stat-card"><div class="stat-number">{{ listing_count }}</div>My listings</div></div>
+    <div class="col-6 col-md-3"><div class="stat-card"><div class="stat-number">{{ received_count }}</div>Requests waiting for you</div></div>
+    <div class="col-6 col-md-3"><div class="stat-card"><div class="stat-number">{{ sent_count }}</div>My active requests</div></div>
+    <div class="col-6 col-md-3"><div class="stat-card"><div class="stat-number">{{ unread_count }}</div>Unread notifications</div></div>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-5">
+    <a href="{% url 'item_create' %}" class="btn btn-green">List an Item</a>
+    <a href="{% url 'need_create' %}" class="btn btn-outline-green">Post an I Need Request</a>
+    <a href="{% url 'browse_items' %}" class="btn btn-outline-green">Browse Items</a>
+</div>
+
+<div class="mb-5">
+    <div class="d-flex justify-content-between align-items-baseline mb-1">
+        <h2 class="h4 mb-0">Recommended for you</h2>
+        <a href="{% url 'item_alerts' %}" class="link-green">Manage item alerts</a>
+    </div>
+    <p class="trust-note">Based on your alerts, the categories you borrowed before, and your area.</p>
+    <div class="row g-3">
+        {% for rec in recommendations %}
+        <div class="col-6 col-xl-3">
+            {% include 'components/item_card.html' with item=rec.item %}
+            <small class="text-muted d-block mt-1">{{ rec.reason }}</small>
+        </div>
+        {% empty %}
+        <div class="col-12 text-muted">No suggestions yet. Create an item alert to get started.</div>
+        {% endfor %}
+    </div>
+</div>
+
+<div>
+    <div class="d-flex justify-content-between align-items-baseline mb-2">
+        <h2 class="h4 mb-0">Recent activity</h2>
+        <a href="{% url 'notifications' %}" class="link-green">See all</a>
+    </div>
+    {% for note in notifications %}
+    <div class="list-row {% if not note.is_read %}unread{% endif %}">
+        <div>
+            <div>{% if note.link %}<a href="{{ note.link }}" class="link-green">{{ note.text }}</a>{% else %}{{ note.text }}{% endif %}</div>
+            <small class="text-muted">{{ note.created_at|naturaltime }}</small>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">Nothing yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

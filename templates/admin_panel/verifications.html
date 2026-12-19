@@ -1,0 +1,27 @@
+{% extends 'admin_panel/admin_base.html' %}
+
+{% block title %}Verification{% endblock %}
+{% block page_title %}Verification Requests{% endblock %}
+
+{% block admin_content %}
+<div class="demo-note">This list is a design preview with sample requests. Real ID reviews are done in the Django admin: <a href="/admin/accounts/user/?id_status__exact=pending" class="link-green">/admin/ &gt; Users &gt; Pending review</a>.</div>
+<div class="admin-card">
+    <div class="table-scroll">
+    <table class="table admin-table align-middle mb-0">
+        <thead><tr><th>Name</th><th>Email</th><th>Area</th><th>Submitted</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+            {% for v in verifications %}
+            <tr>
+                <td>{{ v.name }}</td>
+                <td>{{ v.email }}</td>
+                <td>{{ v.area }}</td>
+                <td>{{ v.submitted }}</td>
+                <td><span class="badge text-bg-{{ v.badge }}">{{ v.status }}</span></td>
+                <td class="text-end"><a href="{% url 'admin_verification_detail' v.id %}" class="btn btn-outline-green btn-sm">{% if v.status == 'Pending' %}Review{% else %}View{% endif %}</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'account_base.html' %}
+
+{% block title %}Edit Profile - Sajha Share{% endblock %}
+
+{% block account_content %}
+<h1 class="h3 mb-3">Edit Profile</h1>
+<div class="card-box">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-12 d-flex align-items-center gap-3">
+                {% include 'components/avatar.html' with person=me large=True %}
+                <div>
+                    <label for="profile_photo" class="form-label">Profile photo</label>
+                    <input type="file" id="profile_photo" name="profile_photo" class="form-control" accept="image/*" onchange="previewImage(this, 'profilePreview')">
+                    <img id="profilePreview" class="photo-preview d-none" alt="Profile photo preview">
+                    <div class="form-text">Optional. JPG or PNG, up to 5 MB. Shown on your public profile.</div>
+                    {% if me.photo %}<div class="form-check mt-2"><input class="form-check-input" type="checkbox" id="remove_photo" name="remove_photo" value="yes"><label class="form-check-label" for="remove_photo">Remove my current photo</label></div>{% endif %}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label for="full_name" class="form-label">Full name</label>
+                <input type="text" id="full_name" name="full_name" class="form-control" value="{{ me.full_name }}" required>
+            </div>
+            <div class="col-md-6">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" id="email" class="form-control" value="{{ me.email }}" disabled>
+            </div>
+            <div class="col-md-6">
+                <label for="phone" class="form-label">Phone number</label>
+                <input type="tel" id="phone" name="phone" class="form-control" value="{{ me.phone }}">
+                <div class="form-text">Private. Not shown on public pages.</div>
+            </div>
+            <div class="col-md-6">
+                <label for="area" class="form-label">Area</label>
+                <select id="area" name="area" class="form-select">
+                    {% for area in areas %}<option value="{{ area.id }}" {% if area.id == me.area_id %}selected{% endif %}>{{ area.name }}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="col-12">
+                <label for="bio" class="form-label">About me (optional)</label>
+                <textarea id="bio" name="bio" rows="3" maxlength="300" class="form-control" placeholder="A few words about yourself">{{ me.bio }}</textarea>
+            </div>
+            <div class="col-12 d-flex gap-2">
+                <button type="submit" class="btn btn-green">Save Changes</button>
+                <a href="{% url 'profile' %}" class="btn btn-outline-green">Cancel</a>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="card-box mt-4">
+    <h2 class="h5">Change password</h2>
+    <form method="post" action="{% url 'change_password' %}">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-md-4"><label for="old_password" class="form-label">Current password</label><input type="password" id="old_password" name="old_password" class="form-control" autocomplete="current-password" required></div>
+            <div class="col-md-4"><label for="new_password" class="form-label">New password</label><input type="password" id="new_password" name="new_password" class="form-control" minlength="8" autocomplete="new-password" required></div>
+            <div class="col-md-4"><label for="new_password2" class="form-label">Confirm new password</label><input type="password" id="new_password2" name="new_password2" class="form-control" minlength="8" autocomplete="new-password" required></div>
+            <div class="col-12"><button type="submit" class="btn btn-outline-green">Change Password</button></div>
+        </div>
+    </form>
+</div>
+{% endblock %}

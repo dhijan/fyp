@@ -1,0 +1,52 @@
+{% extends 'account_base.html' %}
+
+{% block title %}{% if mode == 'edit' %}Edit Request{% else %}Post an I Need Request{% endif %} - Sajha Share{% endblock %}
+
+{% block account_content %}
+<h1 class="h3 mb-3">{% if mode == 'edit' %}Edit Request{% else %}Post an I Need Request{% endif %}</h1>
+<p class="text-muted">Tell the community what you are looking for.</p>
+
+<div class="card-box">
+    <form method="post">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-12">
+                <label for="title" class="form-label">What do you need?</label>
+                <input type="text" id="title" name="title" class="form-control" value="{{ values.title }}" placeholder="For example: Ladder for two days" maxlength="120" required>
+            </div>
+            <div class="col-12">
+                <label for="description" class="form-label">Details</label>
+                <textarea id="description" name="description" rows="4" class="form-control" required>{{ values.description }}</textarea>
+            </div>
+            <div class="col-md-6">
+                <label for="area" class="form-label">Area</label>
+                <select id="area" name="area" class="form-select" required>
+                    <option value="">Choose an area</option>
+                    {% for area in areas %}<option value="{{ area.id }}" {% if area.id|stringformat:"s" == values.area %}selected{% endif %}>{{ area.name }}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label for="locality" class="form-label">Neighbourhood</label>
+                <input type="text" id="locality" name="locality" class="form-control" value="{{ values.locality }}" maxlength="80" required>
+            </div>
+            <div class="col-md-6">
+                <label for="from_date" class="form-label">Needed from</label>
+                <input type="date" id="from_date" name="from_date" class="form-control" value="{{ values.from_date }}" required>
+            </div>
+            <div class="col-md-6">
+                <label for="to_date" class="form-label">Needed until</label>
+                <input type="date" id="to_date" name="to_date" class="form-control" value="{{ values.to_date }}" required>
+                <div class="form-text">The request expires after this date.</div>
+            </div>
+            <div class="col-12 d-flex gap-2">
+                <button type="submit" class="btn btn-green">{% if mode == 'edit' %}Save Changes{% else %}Post Request{% endif %}</button>
+                <a href="{% url 'my_needs' %}" class="btn btn-outline-green">Cancel</a>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>setupDates('from_date', 'to_date');</script>
+{% endblock %}

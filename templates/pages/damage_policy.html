@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Damage Policy - Sajha Share{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <div class="container">
+        <h1>Borrowing Agreement and Damage Policy</h1>
+        <p>What happens if an item is damaged or lost, and what our role is.</p>
+    </div>
+</div>
+
+<section class="section-space">
+    <div class="container info-page">
+
+        <h2 class="h4">Our role</h2>
+        <p>
+            Sajha Share helps neighbours find each other. We are not the owner or the borrower, we do not insure items,
+            and we do not pay for damage. The loan is between the two members. We provide the tools that make a loan
+            clear and fair, and we help when members cannot agree.
+        </p>
+
+        <h2 class="h4 mt-5">How a loan is protected</h2>
+        <div class="policy-step"><div class="number">1</div><div><strong>Everyday items only.</strong> Version 1 is limited to low-value household and garden items, which keeps the risk small.</div></div>
+        <div class="policy-step"><div class="number">2</div><div><strong>Reviewed members.</strong> New members are checked by an administrator before they can borrow or lend.</div></div>
+        <div class="policy-step"><div class="number">3</div><div><strong>A borrowing agreement.</strong> When the owner approves a request, both members sign a short agreement that says who is responsible for what.</div></div>
+        <div class="policy-step"><div class="number">4</div><div><strong>Condition records.</strong> The item's condition is recorded at handover and again at return. These records are the main evidence if there is a problem.</div></div>
+
+        <h2 class="h4 mt-5">If an item is damaged or lost</h2>
+        <ol class="info-list">
+            <li>The borrower tells the owner straight away and explains what happened.</li>
+            <li>Both members compare the condition records from handover and return. Normal wear from ordinary use is not damage.</li>
+            <li>The borrower is responsible for damage or loss that happened during the loan beyond normal wear. Together they agree a fair solution: repair it, replace it, or pay a fair amount based on the item's value and condition.</li>
+            <li>Any payment is made directly between the two members. The platform does not handle money.</li>
+        </ol>
+
+        <h2 class="h4 mt-5">If members cannot agree</h2>
+        <p>
+            Either member can use <strong>Report a problem</strong>. An administrator reviews the agreement, the condition
+            records and the messages, and may contact both members to suggest a fair solution. Administrators can also
+            warn a member, pause an account or remove it from the platform.
+        </p>
+
+        <h2 class="h4 mt-5">What we cannot do</h2>
+        <ul class="info-list">
+            <li>We cannot force a member to pay or to replace an item.</li>
+            <li>We cannot guarantee anyone's identity or the safety of a borrowing.</li>
+            <li>For serious cases, members can use the normal legal process outside the platform.</li>
+        </ul>
+
+        <p class="trust-note">
+            The borrowing agreement is a simple community agreement written in plain language. It is not a legal
+            document prepared by a lawyer.
+        </p>
+        <a href="{% url 'safety' %}" class="link-green">Read the safety guidelines</a>
+    </div>
+</section>
+{% endblock %}

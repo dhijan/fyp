@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Admin{% endblock %} - Sajha Share Admin</title>
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+<body class="admin-body">
+{% block shell %}
+{% with current=request.resolver_match.url_name %}
+<div class="admin-layout">
+    <aside class="admin-sidebar">
+        <a href="{% url 'admin_dashboard' %}" class="admin-brand">Sajha Share</a>
+        <span class="admin-tag">Admin Panel</span>
+        <nav class="admin-nav">
+            <a href="{% url 'admin_dashboard' %}" class="{% if current == 'admin_dashboard' %}active{% endif %}">Overview</a>
+            <a href="{% url 'admin_verifications' %}" class="{% if current == 'admin_verifications' or current == 'admin_verification_detail' %}active{% endif %}">Verification</a>
+            <a href="{% url 'admin_users' %}" class="{% if current == 'admin_users' %}active{% endif %}">Users</a>
+            <a href="{% url 'admin_listings' %}" class="{% if current == 'admin_listings' %}active{% endif %}">Listings</a>
+            <a href="{% url 'admin_needs' %}" class="{% if current == 'admin_needs' %}active{% endif %}">I Need Requests</a>
+            <a href="{% url 'admin_categories' %}" class="{% if current == 'admin_categories' %}active{% endif %}">Categories and Areas</a>
+            <a href="{% url 'admin_reports' %}" class="{% if current == 'admin_reports' or current == 'admin_report_detail' %}active{% endif %}">Reports</a>
+            <hr>
+            <a href="{% url 'home' %}">View website</a>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Log out</button>
+            </form>
+        </nav>
+    </aside>
+
+    <div class="admin-main">
+        <div class="admin-topbar">
+            <h1>{% block page_title %}{% endblock %}</h1>
+            <span>{% if user.is_authenticated %}{{ user.full_name }}{% else %}{{ request.session.demo_name }}{% endif %}</span>
+        </div>
+        <div class="admin-content">
+            {% include 'components/messages.html' %}
+            <div class="demo-note">Demo mode: the buttons show how the admin tools will work. Nothing is saved.</div>
+            {% block admin_content %}{% endblock %}
+        </div>
+    </div>
+</div>
+{% endwith %}
+{% endblock %}
+<script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

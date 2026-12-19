@@ -1,0 +1,52 @@
+{% extends 'account_base.html' %}
+
+{% block title %}Messages - Sajha Share{% endblock %}
+
+{% block account_content %}
+<h1 class="h3 mb-2">Messages</h1>
+<p class="text-muted mb-3">Each borrow request has its own conversation. Use it to agree a pickup time and place without sharing your phone number.</p>
+
+{% if not conversations %}
+<div class="card-box">
+    <p class="mb-0">You have no conversations yet. A conversation starts when you send or receive a borrow request. <a href="{% url 'browse_items' %}" class="link-green">Browse items</a></p>
+</div>
+{% else %}
+<div class="card-box">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="chat-list">
+                {% for c in conversations %}
+                <a href="{% url 'inbox' %}?chat={{ c.id }}" class="{% if c.id == chat.id %}active{% endif %}">
+                    <strong>{{ c.other_name }}</strong>
+                    {% if c.last %}<small class="text-muted float-end">{{ c.last.created_at|date:"d M" }}</small>{% endif %}<br>
+                    <small class="text-muted">{{ c.item_name }} &middot; {{ c.status }}</small><br>
+                    <small>{% if c.last %}{{ c.last.text|truncatechars:40 }}{% else %}No messages yet{% endif %}</small>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="col-md-8">
+            <h2 class="h5 mb-0">{{ chat.other_name }}</h2>
+            <small class="text-muted">About: <a href="{% url 'request_detail' chat.id %}" class="link-green">{{ chat.item_name }}</a> ({{ chat.dates }})</small>
+            <div class="chat-box">
+                {% for m in chat_messages %}
+                <div class="bubble {% if m.sender_id == user.id %}mine{% endif %}">{{ m.text|linebreaksbr }}<small>{{ m.created_at|date:"d M, H:i" }}</small></div>
+                {% empty %}
+                <p class="text-muted">No messages yet. Say hello and agree when and where to meet.</p>
+                {% endfor %}
+            </div>
+            {% if chat.open %}
+            <form method="post" action="{% url 'send_message' chat.id %}" class="d-flex gap-2">
+                {% csrf_token %}
+                <input type="text" name="text" class="form-control" maxlength="1000" placeholder="Write a message" aria-label="Message" required>
+                <button type="submit" class="btn btn-green">Send</button>
+            </form>
+            <p class="small text-muted mt-2 mb-0">Do not share private details you are not comfortable with. Meet in a safe, public place if you can.</p>
+            {% else %}
+            <p class="text-muted mb-0">This conversation is closed because the request is {{ chat.status|lower }}.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

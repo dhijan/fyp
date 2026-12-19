@@ -1,0 +1,137 @@
+{% extends 'account_base.html' %}
+
+{% block title %}Borrow Request - Sajha Share{% endblock %}
+
+{% block account_content %}
+<a href="{% if borrow.direction == 'received' %}{% url 'requests_received' %}{% else %}{% url 'requests_sent' %}{% endif %}" class="link-green">&larr; Back</a>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2 mb-3">
+    <h1 class="h3 mb-0">{{ borrow.item_name }}</h1>
+    <span class="badge">{{ borrow.status_label }}</span>
+</div>
+
+<div class="card-box mb-4">
+    {% if borrow.step > 0 %}
+    <div class="stepper">
+        {% for step in steps %}
+        <div class="{% if forloop.counter <= borrow.step %}done{% endif %}">{{ step }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    <ul class="detail-list">
+        <li><span>{% if borrow.direction == 'received' %}Borrower{% else %}Owner{% endif %}</span><span><a href="{% url 'public_profile' borrow.other_id %}" class="link-green">{{ borrow.other_name }}</a></span></li>
+        <li><span>Dates</span><span>{{ borrow.dates }}</span></li>
+        <li><span>Conversation</span><span><a href="{% url 'inbox' %}?chat={{ borrow.id }}" class="link-green">Open messages</a></span></li>
+        {% if borrow.message %}<li><span>Message</span><span class="text-end">{{ borrow.message }}</span></li>{% endif %}
+        <li>
+            <span>Borrowing agreement</span>
+            <span>
+                {% if borrow.agreement == 'signed' %}Signed by both{% elif borrow.agreement == 'waiting_you' %}Waiting for your signature{% elif borrow.agreement == 'waiting_other' %}Waiting for the other member{% else %}Created after approval{% endif %}
+                &nbsp;<a href="{% url 'agreement' borrow.id %}" class="link-green">View</a>
+            </span>
+        </li>
+        {% if record.handed_over_at %}
+        <li><span>Condition at handover</span><span class="text-end">{{ record.handover_condition }}{% if record.handover_note %} &middot; {{ record.handover_note }}{% endif %}</span></li>
+        {% endif %}
+        {% if record.returned_at %}
+        <li><span>Condition at return</span><span class="text-end">{{ record.return_condition }}{% if record.return_note %} &middot; {{ record.return_note }}{% endif %}</span></li>
+        {% endif %}
+    </ul>
+</div>
+
+<div class="card-box">
+    <h2 class="h5">What happens next</h2>
+
+    {% if borrow.status == 'Pending' %}
+        {% if borrow.direction == 'received' %}
+        <p>{{ borrow.other_name }} is waiting for your answer. If you approve, a borrowing agreement is created for you both to sign.</p>
+        <div class="d-flex gap-2">
+            <form method="post" action="{% url 'request_action' borrow.id %}">{% csrf_token %}
+                <input type="hidden" name="action" value="approve">
+                <button type="submit" class="btn btn-green">Approve</button>
+            </form>
+            <form method="post" action="{% url 'request_action' borrow.id %}">{% csrf_token %}
+                <input type="hidden" name="action" value="reject">
+                <button type="submit" class="btn btn-outline-secondary">Reject</button>
+            </form>
+        </div>
+        {% else %}
+        <p>Waiting for {{ borrow.other_name }} to answer your request.</p>
+        <form method="post" action="{% url 'request_action' borrow.id %}">{% csrf_token %}
+            <input type="hidden" name="action" value="cancel">
+            <button type="submit" class="btn btn-outline-secondary">Cancel Request</button>
+        </form>
+        {% endif %}
+
+    {% elif borrow.status == 'Approved' %}
+        {% if borrow.agreement == 'signed' %}
+            {% if borrow.direction == 'received' %}
+            <p>The agreement is signed by both members. Agree a time and place, then record the item's condition at handover.</p>
+            <form method="post" action="{% url 'request_action' borrow.id %}">{% csrf_token %}
+                <input type="hidden" name="action" value="handover">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label" for="hcond">Condition at handover</label>
+                        <select id="hcond" name="condition" class="form-select"><option>Like new</option><option selected>Good</option><option>Fair</option></select>
+                    </div>
+                    <div class="col-md-8">
+                        <label class="form-label" for="hnote">Notes</label>
+                        <input type="text" id="hnote" name="note" maxlength="200" class="form-control" placeholder="For example: small scratch on the handle">
+                    </div>
+                    <div class="col-12"><button type="submit" class="btn btn-green">Confirm Handover</button></div>
+                </div>
+            </form>
+            {% else %}
+            <p>The agreement is signed by both members. The owner will record the handover when you collect the item.</p>
+            {% endif %}
+        {% elif borrow.agreement == 'waiting_you' %}
+            {% if borrow.direction == 'sent' %}
+            <p>The owner approved your request. Please read and sign the borrowing agreement. The handover can happen after both of you have signed.</p>
+            <a href="{% url 'agreement' borrow.id %}" class="btn btn-green">Read and Sign Agreement</a>
+            {% endif %}
+        {% else %}
+            <p>Waiting for {{ borrow.other_name }} to sign the agreement. The handover can happen after that.</p>
+            <a href="{% url 'agreement' borrow.id %}" class="btn btn-outline-green">View Agreement</a>
+        {% endif %}
+        {% if borrow.direction == 'sent' %}
+        <form method="post" action="{% url 'request_action' borrow.id %}" class="mt-3">{% csrf_token %}
+            <input type="hidden" name="action" value="cancel">
+            <button type="submit" class="btn btn-outline-secondary btn-sm">Cancel Request</button>
+        </form>
+        {% endif %}
+
+    {% elif borrow.status == 'Handed over' %}
+        {% if borrow.direction == 'received' %}
+        <p>The item has been handed over. When it comes back, record its condition.</p>
+        <form method="post" action="{% url 'request_action' borrow.id %}">{% csrf_token %}
+            <input type="hidden" name="action" value="return">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label" for="rcond">Condition at return</label>
+                    <select id="rcond" name="condition" class="form-select"><option>Like new</option><option selected>Good</option><option>Fair</option><option>Damaged</option></select>
+                </div>
+                <div class="col-md-8">
+                    <label class="form-label" for="rnote">Notes</label>
+                    <input type="text" id="rnote" name="note" maxlength="200" class="form-control" placeholder="Anything the borrower should know">
+                </div>
+                <div class="col-12"><button type="submit" class="btn btn-green">Confirm Return</button></div>
+            </div>
+        </form>
+        <p class="trust-note mt-3 mb-0">If the item came back damaged, choose "Damaged" and describe it. Then read the <a href="{% url 'damage_policy' %}" class="link-green">damage policy</a>. If you cannot agree on a solution, you can <a href="{% url 'report_form' 'borrow' borrow.id %}" class="link-green">report a problem</a>.</p>
+        {% else %}
+        <p>You have the item. Please return it on the agreed date. The owner will record the return.</p>
+        {% endif %}
+
+    {% elif borrow.status == 'Returned' %}
+        <p>This borrowing is complete. Thank you for sharing!</p>
+        {% if my_review %}
+        <p>Your review of {{ borrow.other_name }}: <span class="stars">{{ my_review.stars }}</span> {{ my_review.comment }}</p>
+        {% else %}
+        <p><a href="{% url 'review_form' borrow.id %}" class="btn btn-green">Review {{ borrow.other_name }}</a></p>
+        {% endif %}
+        <p class="trust-note mb-0">If there was a problem, you can <a href="{% url 'report_form' 'borrow' borrow.id %}" class="link-green">report it</a>. See the <a href="{% url 'damage_policy' %}" class="link-green">damage policy</a>.</p>
+
+    {% else %}
+        <p class="mb-0">This request is {{ borrow.status|lower }}. No further action is needed.</p>
+    {% endif %}
+</div>
+{% endblock %}

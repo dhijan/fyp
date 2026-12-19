@@ -1,0 +1,31 @@
+{% extends 'account_base.html' %}
+
+{% block title %}My Profile - Sajha Share{% endblock %}
+
+{% block account_content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">My Profile</h1>
+    <a href="{% url 'profile_edit' %}" class="btn btn-outline-green">Edit Profile</a>
+</div>
+
+<div class="card-box mb-4">
+    <div class="d-flex gap-3 align-items-center mb-3">
+        {% include 'components/avatar.html' with person=me large=True %}
+        <div>
+            <h2 class="h4 mb-1">{{ me.full_name }}</h2>
+            <span class="text-muted">Member since {{ me.date_joined|date:"F Y" }}</span>
+        </div>
+    </div>
+    <ul class="detail-list">
+        <li><span>Email</span><span>{{ me.email }}</span></li>
+        <li><span>Phone</span><span>{% if me.phone %}{{ me.phone }}{% else %}Not added{% endif %} (private)</span></li>
+        {% if me.bio %}<li><span>About me</span><span class="text-end">{{ me.bio }}</span></li>{% endif %}
+        <li><span>Area</span><span>{% if me.area %}{{ me.area.name }}{% else %}Not chosen{% endif %}</span></li>
+        <li><span>ID review</span><span>{% if me.id_status == 'approved' %}Approved by an administrator{% elif me.id_status == 'pending' %}Under review{% else %}Not approved{% endif %}</span></li>
+    </ul>
+    <p class="trust-note mt-3 mb-0">Your phone number and email are never shown to other members on public pages.</p>
+</div>
+
+<h2 class="h5">Reviews about me</h2>
+{% include 'components/review_list.html' %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{% load static %}
+{% with 'images/categories/'|add:category.slug|add:'.svg' as icon %}
+<a href="{% url 'browse_items' %}?category={{ category.slug }}" class="category-link">
+    <img src="{% static icon %}" alt="" onerror="this.src='{% static 'images/categories/other-everyday-items.svg' %}'">
+    {{ category.name }}
+</a>
+{% endwith %}

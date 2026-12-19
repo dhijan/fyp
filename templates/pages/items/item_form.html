@@ -1,0 +1,95 @@
+{% extends 'account_base.html' %}
+
+{% block title %}{% if mode == 'edit' %}Edit Listing{% else %}List an Item{% endif %} - Sajha Share{% endblock %}
+
+{% block account_content %}
+<h1 class="h3 mb-3">{% if mode == 'edit' %}Edit Listing{% else %}List an Item{% endif %}</h1>
+<p>Share something you rarely use. Borrowing is always free.</p>
+
+<div class="card-box">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-12">
+                <label for="name" class="form-label">Item name</label>
+                <input type="text" id="name" name="name" class="form-control" value="{{ values.name }}" placeholder="For example: Claw hammer" maxlength="100" required>
+            </div>
+            <div class="col-md-6">
+                <label for="category" class="form-label">Category</label>
+                <select id="category" name="category" class="form-select" required>
+                    <option value="">Choose a category</option>
+                    {% for category in categories %}
+                    <option value="{{ category.id }}" {% if category.id|stringformat:"s" == values.category %}selected{% endif %}>{{ category.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label for="condition" class="form-label">Condition</label>
+                <select id="condition" name="condition" class="form-select" required>
+                    {% for condition in conditions %}
+                    <option value="{{ condition }}" {% if condition == values.condition or not values.condition and condition == 'Good' %}selected{% endif %}>{{ condition }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-12">
+                <label for="description" class="form-label">Description</label>
+                <textarea id="description" name="description" rows="4" class="form-control" required>{{ values.description }}</textarea>
+            </div>
+            <div class="col-md-6">
+                <label for="area" class="form-label">Area</label>
+                <select id="area" name="area" class="form-select" required>
+                    <option value="">Choose an area</option>
+                    {% for area in areas %}
+                    <option value="{{ area.id }}" {% if area.id|stringformat:"s" == values.area %}selected{% endif %}>{{ area.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label for="locality" class="form-label">Neighbourhood</label>
+                <input type="text" id="locality" name="locality" class="form-control" value="{{ values.locality }}" placeholder="For example: Baneshwor" maxlength="80" required>
+                <div class="form-text">Only the general area is shown publicly.</div>
+            </div>
+            <div class="col-md-6">
+                <label for="max_days" class="form-label">Longest loan (days)</label>
+                <input type="number" id="max_days" name="max_days" class="form-control" value="{% if values.max_days %}{{ values.max_days }}{% else %}7{% endif %}" min="1" max="30" required>
+            </div>
+            <div class="col-md-6">
+                <label for="status" class="form-label">Availability</label>
+                <select id="status" name="status" class="form-select">
+                    {% for value, label in statuses %}
+                    <option value="{{ value }}" {% if value == values.status or not values.status and value == 'Available' %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-12">
+                <label for="pickup_notes" class="form-label">Pickup notes</label>
+                <input type="text" id="pickup_notes" name="pickup_notes" class="form-control" value="{{ values.pickup_notes }}" placeholder="For example: Evenings after 6 PM" maxlength="200">
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">Photos</label>
+                {% if photos %}
+                <div class="row g-3 mb-2">
+                    {% for photo in photos %}
+                    <div class="col-6 col-md-3">
+                        <img src="{{ photo.image.url }}" alt="Photo {{ forloop.counter }}" class="photo-preview" style="margin-top: 0;">
+                        <div class="form-check mt-1">
+                            <input class="form-check-input" type="checkbox" name="remove_photos" value="{{ photo.id }}" id="remove{{ photo.id }}">
+                            <label class="form-check-label" for="remove{{ photo.id }}">Remove</label>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                <input type="file" id="photos" name="photos" class="form-control" accept="image/*" multiple {% if mode == 'create' %}required{% endif %}>
+                <div class="form-text">{% if mode == 'edit' %}Add more photos if you like. {% endif %}Up to 5 photos, 5 MB each. The first photo is the cover.</div>
+            </div>
+
+            <div class="col-12 d-flex gap-2">
+                <button type="submit" class="btn btn-green">{% if mode == 'edit' %}Save Changes{% else %}Publish Listing{% endif %}</button>
+                <a href="{% url 'my_listings' %}" class="btn btn-outline-green">Cancel</a>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

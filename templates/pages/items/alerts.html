@@ -1,0 +1,54 @@
+{% extends 'account_base.html' %}
+
+{% block title %}Item Alerts - Sajha Share{% endblock %}
+
+{% block account_content %}
+<h1 class="h3 mb-3">Item Alerts</h1>
+<p class="text-muted">Tell us what you are looking for. When someone lists a matching item, you get a notification.</p>
+
+<div class="card-box mb-5">
+    <h2 class="h5">Create an alert</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="row g-2">
+            <div class="col-md-6"><input type="text" name="keyword" class="form-control" placeholder="For example: hammer" maxlength="60" required></div>
+            <div class="col-md-3">
+                <select name="area" class="form-select">
+                    <option value="">All areas</option>
+                    {% for area in areas %}<option value="{{ area.id }}">{{ area.name }}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3"><button type="submit" class="btn btn-green w-100">Create Alert</button></div>
+        </div>
+    </form>
+    <p class="trust-note mt-3 mb-0">An alert looks for your words in the names of new listings, in the area you choose.</p>
+</div>
+
+<h2 class="h4">My alerts</h2>
+{% for row in rows %}
+<div class="py-3 border-top">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+        <div>
+            <strong>"{{ row.alert.keyword }}"</strong>
+            <span class="text-muted">in {% if row.alert.area %}{{ row.alert.area.name }}{% else %}all areas{% endif %}</span>
+        </div>
+        <form method="post" action="{% url 'alert_delete' row.alert.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-secondary btn-sm">Delete</button>
+        </form>
+    </div>
+    {% if row.matches %}
+    <p class="mt-3 mb-2 text-muted">Items that match right now:</p>
+    <div class="row g-3">
+        {% for item in row.matches %}
+        <div class="col-6 col-md-4 col-xl-3">{% include 'components/item_card.html' %}</div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="mt-2 mb-0 text-muted">No match yet. We will notify you when someone lists it.</p>
+    {% endif %}
+</div>
+{% empty %}
+<div class="empty-state">You have no alerts yet.</div>
+{% endfor %}
+{% endblock %}

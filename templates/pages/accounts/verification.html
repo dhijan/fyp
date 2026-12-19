@@ -1,0 +1,55 @@
+{% extends 'account_base.html' %}
+
+{% block title %}Verification - Sajha Share{% endblock %}
+
+{% block account_content %}
+<h1 class="h3 mb-3">Account Verification</h1>
+
+<div class="card-box text-center mb-4">
+    {% if status == 'approved' %}
+        <h2 class="h4">Your account is approved</h2>
+        <p>An administrator has reviewed your documents. You can now borrow items, list items and post I Need requests.</p>
+        <a href="{% url 'browse_items' %}" class="btn btn-green">Browse Items</a>
+    {% elif status == 'pending' %}
+        <h2 class="h4">Your documents are under review</h2>
+        <p>An administrator will check your citizenship photo and your photograph. Come back to this page to see the result.</p>
+        <p class="mb-0">Meanwhile you can browse items and read I Need requests.</p>
+    {% else %}
+        <h2 class="h4">Your documents were not approved</h2>
+        <p class="mb-0"><strong>Reason:</strong> {{ reason }}</p>
+    {% endif %}
+</div>
+
+{% if status == 'rejected' %}
+<div class="card-box mb-4">
+    <h2 class="h5">Upload new photos</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="citizenship" class="form-label">Photo of your citizenship card</label>
+                <input type="file" id="citizenship" name="citizenship" class="form-control" accept="image/*" onchange="previewImage(this, 'citizenshipPreview')" required>
+                <img id="citizenshipPreview" class="photo-preview d-none" alt="Citizenship photo preview">
+            </div>
+            <div class="col-md-6">
+                <label for="selfie" class="form-label">A photograph of yourself</label>
+                <input type="file" id="selfie" name="selfie" class="form-control" accept="image/*" onchange="previewImage(this, 'selfiePreview')" required>
+                <img id="selfiePreview" class="photo-preview d-none" alt="Selfie preview">
+            </div>
+            <div class="col-12"><button type="submit" class="btn btn-green">Send for Review</button></div>
+        </div>
+    </form>
+</div>
+{% endif %}
+
+<div class="card-box">
+    <h2 class="h5">How verification works</h2>
+    <ol class="mb-3">
+        <li>You upload a photo of your citizenship card and a photograph of yourself when you register.</li>
+        <li>An administrator compares the two photos.</li>
+        <li>The administrator approves your account or asks you to upload clearer photos.</li>
+        <li>The photos are deleted after the decision. Only the result is kept.</li>
+    </ol>
+    <p class="trust-note mb-0">Approval does not guarantee anyone's identity or the safety of a borrowing. Please still follow the <a href="{% url 'safety' %}" class="link-green">safety guidelines</a>.</p>
+</div>
+{% endblock %}

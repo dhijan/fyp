@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Register - Sajha Share{% endblock %}
+
+{% block content %}
+<section class="section-space">
+    <div class="container">
+        <div class="auth-wrap auth-wide card-box">
+            <img src="{% static 'images/logo.svg' %}" alt="" width="48" height="48" class="mb-3">
+            <h1 class="h3">Create your account</h1>
+            <p>Join your community and start sharing.</p>
+
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="full_name" class="form-label">Full name</label>
+                        <input type="text" id="full_name" name="full_name" class="form-control" value="{{ values.full_name }}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" id="email" name="email" class="form-control" value="{{ values.email }}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="phone" class="form-label">Phone number</label>
+                        <input type="tel" id="phone" name="phone" class="form-control" value="{{ values.phone }}" required>
+                        <div class="form-text">Private. It is never shown on public pages.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="area" class="form-label">Your area</label>
+                        <select id="area" name="area" class="form-select" required>
+                            <option value="">Choose an area</option>
+                            {% for area in areas %}<option value="{{ area.id }}" {% if area.id|stringformat:"s" == values.area %}selected{% endif %}>{{ area.name }}</option>{% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" id="password" name="password" class="form-control" minlength="8" required>
+                        <div class="form-text">At least 8 characters. Avoid common passwords.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="password2" class="form-label">Confirm password</label>
+                        <input type="password" id="password2" name="password2" class="form-control" minlength="8" required>
+                    </div>
+                    <div class="col-12">
+                        <hr>
+                        <h2 class="h5">Verification documents</h2>
+                        <p class="trust-note">New members are checked by an administrator before they can borrow, list items or post requests. Only administrators can see these photos, and they are deleted once the review is finished.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="citizenship" class="form-label">Photo of your citizenship card</label>
+                        <input type="file" id="citizenship" name="citizenship" class="form-control" accept="image/*" onchange="previewImage(this, 'citizenshipPreview')" required>
+                        <img id="citizenshipPreview" class="photo-preview d-none" alt="Citizenship photo preview">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="selfie" class="form-label">A photograph of yourself</label>
+                        <input type="file" id="selfie" name="selfie" class="form-control" accept="image/*" onchange="previewImage(this, 'selfiePreview')" required>
+                        <img id="selfiePreview" class="photo-preview d-none" alt="Selfie preview">
+                    </div>
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="consent" name="agree_documents" required>
+                            <label class="form-check-label" for="consent">I agree that my citizenship photo and photograph are used only to verify my account.</label>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="agree" name="agree_terms" required>
+                            <label class="form-check-label" for="agree">I agree to the <a href="{% url 'terms' %}" class="link-green">Terms and Conditions</a>.</label>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-green w-100">Register</button>
+                    </div>
+                </div>
+            </form>
+
+            <p class="mt-4 mb-0 text-center">Already have an account? <a href="{% url 'login' %}" class="link-green">Login</a></p>
+        </div>
+    </div>
+</section>
+{% endblock %}

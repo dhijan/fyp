@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Terms and Conditions - Sajha Share{% endblock %}
+
+{% block content %}
+<section class="section-space">
+    <div class="container info-page">
+        <h1>Terms and Conditions</h1>
+        <p class="mt-4">
+            This page is a placeholder. The full terms will be written later in the project.
+        </p>
+        <p>
+            In short: Sajha Share is a free community sharing platform. Users are responsible for the items they lend
+            and borrow, and must treat each other and each other's items with respect.
+        </p>
+        <p>
+            When a request is approved, the two members sign a short borrowing agreement. How damage and loss are handled
+            is explained on the <a href="{% url 'damage_policy' %}" class="link-green">Damage Policy</a> page.
+        </p>
+    </div>
+</section>
+{% endblock %}

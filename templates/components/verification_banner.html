@@ -1,0 +1,17 @@
+{% if user.is_authenticated and not user.is_staff %}
+{% if user.id_status == 'pending' %}
+<div class="verify-banner pending">
+    <div class="container">
+        Your account is under review. You can browse, but you cannot borrow, list items or post requests until an administrator approves your documents.
+        <a href="{% url 'verification' %}" class="link-green">View status</a>
+    </div>
+</div>
+{% elif user.id_status == 'rejected' %}
+<div class="verify-banner rejected">
+    <div class="container">
+        Your documents were not approved. Please upload new photos to continue.
+        <a href="{% url 'verification' %}" class="link-green">Fix this</a>
+    </div>
+</div>
+{% endif %}
+{% endif %}

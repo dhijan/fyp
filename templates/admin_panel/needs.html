@@ -1,0 +1,33 @@
+{% extends 'admin_panel/admin_base.html' %}
+
+{% block title %}I Need Requests{% endblock %}
+{% block page_title %}I Need Requests{% endblock %}
+
+{% block admin_content %}
+<div class="admin-card">
+    <div class="table-scroll">
+    <table class="table admin-table align-middle mb-0">
+        <thead><tr><th>Request</th><th>Posted by</th><th>Area</th><th>Needed</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+            {% for need in needs %}
+            <tr>
+                <td><a href="{% url 'need_detail' need.id %}" class="link-green">{{ need.title }}</a></td>
+                <td>{{ need.posted_by }}</td>
+                <td>{{ need.area }}</td>
+                <td>{{ need.period }}</td>
+                <td><span class="badge text-bg-{% if need.status == 'Open' %}success{% else %}secondary{% endif %}">{{ need.status }}</span></td>
+                <td class="text-end">
+                    <form method="post" action="{% url 'demo_action' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="message" value="Request was removed">
+                        <input type="hidden" name="next" value="{% url 'admin_needs' %}">
+                        <button type="submit" class="btn btn-outline-secondary btn-sm">Remove</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</div>
+{% endblock %}

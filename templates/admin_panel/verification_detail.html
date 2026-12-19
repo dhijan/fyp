@@ -1,0 +1,69 @@
+{% extends 'admin_panel/admin_base.html' %}
+
+{% block title %}Review Verification{% endblock %}
+{% block page_title %}Review Verification{% endblock %}
+
+{% block admin_content %}
+<a href="{% url 'admin_verifications' %}" class="link-green">&larr; All requests</a>
+
+<div class="admin-card mt-3 mb-4">
+    <div class="d-flex justify-content-between align-items-start mb-2">
+        <h2 class="h5 mb-0">{{ verification.name }}</h2>
+        <span class="badge text-bg-{{ verification.badge }}">{{ verification.status }}</span>
+    </div>
+    <ul class="detail-list">
+        <li><span>Email</span><span>{{ verification.email }}</span></li>
+        <li><span>Area</span><span>{{ verification.area }}</span></li>
+        <li><span>Submitted</span><span>{{ verification.submitted }}</span></li>
+    </ul>
+</div>
+
+{% if verification.status == 'Pending' %}
+<div class="row g-3 mb-4">
+    <div class="col-md-7">
+        <div class="doc-box">
+            <h3 class="h6">Citizenship card photo</h3>
+            <div class="doc-image">Citizenship photo (sample)</div>
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="doc-box">
+            <h3 class="h6">Photograph of the member</h3>
+            <div class="doc-image">Photograph (sample)</div>
+        </div>
+    </div>
+</div>
+<p class="trust-note">These photos are private. Only administrators can see them, and they are deleted after you make a decision.</p>
+
+<div class="admin-card" style="max-width: 760px;">
+    <h2 class="h5">Your decision</h2>
+    <form method="post" action="{% url 'demo_action' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{% url 'admin_verifications' %}">
+        <div class="mb-3">
+            <label for="reason" class="form-label">If rejecting, choose a reason</label>
+            <select id="reason" class="form-select">
+                <option>The citizenship photo is not clear enough to read</option>
+                <option>The photograph of the member is not clear</option>
+                <option>The two photos do not seem to match</option>
+                <option>Other (explain in the note)</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="note" class="form-label">Note to the member (optional)</label>
+            <textarea id="note" rows="2" class="form-control"></textarea>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <button type="submit" name="message" value="Account approved. The photos were deleted" class="btn btn-green">Approve</button>
+            <button type="submit" name="message" value="Account not approved. The member can upload new photos" class="btn btn-outline-secondary">Reject</button>
+        </div>
+    </form>
+</div>
+{% else %}
+<div class="admin-card">
+    <p class="mb-1"><strong>Decision:</strong> {{ verification.status }}</p>
+    {% if verification.reason %}<p class="mb-1"><strong>Reason given:</strong> {{ verification.reason }}</p>{% endif %}
+    <p class="trust-note mb-0">The photos were deleted after the decision. Only the result is kept.</p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'account_base.html' %}
+
+{% block title %}My Borrow Requests - Sajha Share{% endblock %}
+
+{% block account_content %}
+<h1 class="h3 mb-2">My Borrow Requests</h1>
+<p class="text-muted mb-4">Items you have asked to borrow.</p>
+
+{% if requests %}
+<div class="table-box table-responsive">
+    <table class="table align-middle mb-0">
+        <thead><tr><th>Item</th><th>Owner</th><th>Dates</th><th>Status</th><th class="text-end"></th></tr></thead>
+        <tbody>
+            {% for r in requests %}
+            <tr>
+                <td>{{ r.item_name }}</td>
+                <td>{{ r.other_name }}</td>
+                <td>{{ r.dates }}</td>
+                <td><span class="badge">{{ r.status_label }}</span></td>
+                <td class="text-end text-nowrap"><a href="{% url 'request_detail' r.id %}" class="btn btn-outline-green btn-sm">Details</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state"><h2 class="h5">You have not asked to borrow anything yet</h2><a href="{% url 'browse_items' %}" class="btn btn-green">Browse Items</a></div>
+{% endif %}
+{% endblock %}
